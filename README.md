@@ -1,6 +1,60 @@
-# Home SOC Lab: SIEM Monitoring with Wazuh
+# Home SOC Lab: SIEM Monitoring, IDS & Detection Engineering
 
-A hands-on lab to deploy a SIEM/EDR, collect logs from Windows and Linux endpoints, simulate attacks, and write detections mapped to MITRE ATT&CK.
+A hands-on Security Operations Center (SOC) lab built with **Wazuh (SIEM/EDR)**, **Suricata IDS**, **Ubuntu**, and **Kali Linux** to simulate real-world attacks, engineer custom MITRE ATT&CK detection rules, investigate alerts, and automate triage with Python.
 
-## Status
-In progress
+## Lab Architecture
+
+    +-----------------------+        SSH / Nmap / Hydra        +---------------------------+
+    |   kali-attacker       | ------------------------------>  |   ubuntu-endpoint         |
+    |   192.168.64.5        |                                  |   192.168.64.7            |
+    |   (Kali Linux ARM64)  |                                  |   - Wazuh Agent           |
+    +-----------------------+                                  |   - Suricata IDS (enp0s1) |
+                                                               +-------------+-------------+
+                                                                             |
+                                                            Host Logs (/var/log/auth.log)
+                                                            & Suricata (eve.json) :1514
+                                                                             |
+                                                                             v
+                                                               +---------------------------+
+                                                               |   wazuh-server            |
+                                                               |   192.168.64.6            |
+                                                               |   - Wazuh Manager/Indexer |
+                                                               |   - Wazuh Dashboard       |
+                                                               |   - Python Alert Enricher |
+                                                               +---------------------------+
+
+## Key Components
+- **SIEM & EDR:** Wazuh 4.14.11 (`wazuh-server`, Ubuntu 24.04.5 LTS ARM64)
+- **Monitored Endpoint + Network IDS:** `ubuntu-endpoint` running the Wazuh Agent and Suricata 8.0.8 (`eve.json` JSON log forwarding)
+- **Attacker Machine:** Kali Linux ARM64 (`nmap`, `hydra`)
+- **Virtualization:** UTM on Apple Silicon
+
+## Custom Detection Rules (MITRE ATT&CK)
+Defined in `detection-rules/local_rules.xml`:
+
+| Rule ID | Level | Description | MITRE ATT&CK |
+| :--- | :---: | :--- | :--- |
+| `100101` | 10 | New local user account created on Linux endpoint | `T1136.001` |
+| `100102` | 8 | `sudo` command executed on endpoint | `T1548.003` |
+| `100103` | 10 | Suricata detected network scan or reconnaissance | `T1046` |
+
+## Incident Reports
+- `incident-reports/01-ssh-brute-force.md` — INC-001: SSH Brute-Force Attack Against Linux Endpoint
+- `incident-reports/02-unauthorized-user-creation.md` — INC-002: Unauthorized Local User Creation & Privilege Escalation
+
+## Automation
+- `scripts/alert_enricher.py` — Python script that parses `/var/ossec/logs/alerts/alerts.json`, filters high-severity alerts, enriches public source IPs via **AbuseIPDB**, and sends notifications to **Telegram**.
+
+## Screenshots
+
+### Custom SOC Monitoring Dashboard
+[https://www.google.com/search?q=soc-custom-dashboard.png]
+
+### SSH Brute-Force Detection (`hydra` / `T1110.001`)
+[https://www.google.com/search?q=ssh-bruteforce-alerts.png]
+
+### Custom MITRE ATT&CK Rule Detections
+[https://www.google.com/search?q=custom-mitre-alerts.png]
+
+### Active Monitored Endpoint
+[https://www.google.com/search?q=ubuntu-agent-active.png]
