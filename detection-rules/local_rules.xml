@@ -1,0 +1,27 @@
+<group name="local,custom_mitre,">
+  <rule id="100101" level="10">
+    <if_group>adduser</if_group>
+    <description>Custom: New local user account created on Linux endpoint</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100102" level="8">
+    <if_group>sudo</if_group>
+    <match>COMMAND=</match>
+    <description>Custom: Sudo command executed on endpoint</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+  </rule>
+
+  <rule id="100103" level="10">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature" type="pcre2">(?i)(scan|nmap|recon|probe)</field>
+    <description>Custom: Suricata detected network scan or reconnaissance</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+  </rule>
+</group>
