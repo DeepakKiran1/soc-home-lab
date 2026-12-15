@@ -48,13 +48,14 @@ Defined in `detection-rules/local_rules.xml`:
 ## Screenshots
 
 ### Custom SOC Monitoring Dashboard
-[https://www.google.com/search?q=soc-custom-dashboard.png]
+<img src="soc-custom-dashboard.png" alt="Custom SOC Monitoring Dashboard" width="850" />
 
-### SSH Brute-Force Detection (`hydra` / `T1110.001`)
-[https://www.google.com/search?q=ssh-bruteforce-alerts.png]
+### SSH Brute-Force Detection (hydra / T1110.001)
+<img src="ssh-bruteforce-alerts.png" alt="SSH Brute-Force Alerts" width="850" />
 
 ### Custom MITRE ATT&CK Rule Detections
-[https://www.google.com/search?q=custom-mitre-alerts.png]
+<img src="custom-mitre-alerts.png" alt="Custom MITRE Alerts" width="850" />
 
 ### Active Monitored Endpoint
-[https://www.google.com/search?q=ubuntu-agent-active.png]
+<img src="ubuntu-agent-active.png" alt="Active Ubuntu Agent" width="850" />
+
